@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Nunito', sans-serif;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-120px) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(0px) translateY(var(--fall-y)) rotate(var(--rot)); }
+  25% { transform: translateX(var(--sway-x)) translateY(calc(var(--fall-y) * 0.25)) rotate(calc(var(--rot) * 0.5)); }
+  50% { transform: translateX(calc(var(--sway-x) * -0.5)) translateY(calc(var(--fall-y) * 0.5)) rotate(var(--rot)); }
+  75% { transform: translateX(var(--sway-x)) translateY(calc(var(--fall-y) * 0.75)) rotate(calc(var(--rot) * 1.5)); }
+}
+
+.confetti-piece {
+  animation: confettiFall linear forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
